@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>答案之书 - 黑暗神秘版</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c0c0c, #1a1a2e, #16213e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            transition: background 1.5s ease;
+            position: relative;
+        }
+
+        body.healing {
+            background: linear-gradient(135deg, #e0f7fa, #bbdefb, #c8e6c9);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background: rgba(15, 15, 25, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            padding: 40px 30px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(100, 100, 255, 0.2);
+            transition: background 1.5s ease, box-shadow 1.5s ease;
+        }
+
+        .healing .container {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(100, 200, 255, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .main-title {
+            font-size: 4rem;
+            color: #8a2be2;
+            text-shadow: 0 0 15px #8a2be2, 0 0 30px #4b0082;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+            transition: color 1.5s ease, text-shadow 1.5s ease;
+        }
+
+        .healing .main-title {
+            color: #4169e1;
+            text-shadow: 0 0 10px #87ceeb, 0 0 20px #b0e0e6;
+        }
+
+        .sub-title {
+            font-size: 1.8rem;
+            color: #9370db;
+            font-weight: normal;
+            text-shadow: 0 0 10px #9370db;
+            transition: color 1.5s ease, text-shadow 1.5s ease;
+        }
+
+        .healing .sub-title {
+            color: #6495ed;
+            text-shadow: 0 0 5px #87cefa;
+        }
+
+        .answer-area {
+            background: rgba(10, 10, 20, 0.7);
+            border-radius: 15px;
+            padding: 50px 30px;
+            margin: 40px 0;
+            text-align: center;
+            min-height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(138, 43, 226, 0.3);
+            position: relative;
+            transition: background 1.5s ease, border 1.5s ease;
+        }
+
+        .healing .answer-area {
+            background: rgba(240, 248, 255, 0.8);
+            border: 2px solid rgba(100, 149, 237, 0.4);
+        }
+
+        .answer-text {
+            font-size: 2.5rem;
+            color: #e6e6fa;
+            transition: all 0.3s ease;
+            max-width: 90%;
+            line-height: 1.5;
+            padding: 20px;
+            transition: color 1.5s ease;
+        }
+
+        .healing .answer-text {
+            color: #333;
+        }
+
+        .answer-text.rolling {
+            color: #9370db;
+            animation: shake 0.1s infinite;
+        }
+
+        .answer-text.selected {
+            color: #4169e1;
+            font-size: 3.2rem;
+            font-weight: bold;
+            text-shadow: 0 0 15px rgba(65, 105, 225, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-3px); }
+            50% { transform: translateX(0); }
+            75% { transform: translateX(3px); }
+            100% { transform: translateX(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        .button-area {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .start-button {
+            background: linear-gradient(to right, #6a0dad, #483d8b);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 20px 60px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            font-weight: bold;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .healing .start-button {
+            background: linear-gradient(to right, #4169e1, #87ceeb);
+        }
+
+        .start-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .start-button:active {
+            transform: translateY(0);
+        }
+
+        .start-button::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .start-button:hover::after {
+            opacity: 1;
+        }
+
+        .decoration {
+            position: absolute;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            color: rgba(138, 43, 226, 0.6);
+            font-size: 1.5rem;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .moon {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 3rem;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .crystal {
+            color: rgba(100, 149, 237, 0.7);
+            font-size: 2rem;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+
+        .instructions {
+            text-align: center;
+            margin-top: 20px;
+            color: #aaa;
+            font-size: 1.2rem;
+            transition: color 1.5s ease;
+        }
+
+        .healing .instructions {
+            color: #666;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #777;
+            font-size: 1rem;
+            transition: color 1.5s ease;
+        }
+
+        .healing .footer {
+            color: #888;
+        }
+
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(138, 43, 226, 0.5);
+            border-radius: 50%;
+            animation: particle-float 15s infinite linear;
+        }
+
+        .healing .particle {
+            background: rgba(100, 149, 237, 0.4);
+        }
+
+        @keyframes particle-float {
+            0% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-20px) translateX(10px); }
+            50% { transform: translateY(0) translateX(20px); }
+            75% { transform: translateY(20px) translateX(10px); }
+            100% { transform: translateY(0) translateX(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <!-- 装饰元素 -->
+        <div class="decoration star" style="top: 5%; left: 5%;">✦</div>
+        <div class="decoration star" style="top: 15%; right: 8%;">✦</div>
+        <div class="decoration star" style="bottom: 20%; left: 7%;">✦</div>
+        <div class="decoration star" style="bottom: 10%; right: 5%;">✦</div>
+        
+        <div class="decoration moon" style="top: 8%; left: 15%;">☾</div>
+        <div class="decoration moon" style="top: 12%; right: 18%;">☾</div>
+        
+        <div class="decoration crystal" style="bottom: 15%; left: 20%;">◆</div>
+        <div class="decoration crystal" style="bottom: 30%; right: 12%;">◆</div>
+        
+        <div class="header">
+            <h1 class="main-title">答案之书</h1>
+            <h2 class="sub-title">闭上眼睛默读你的问题三遍</h2>
+        </div>
+        
+        <div class="answer-area">
+            <div class="answer-text" id="answerText">点击下方按钮获取答案</div>
+        </div>
+        
+        <div class="button-area">
+            <button class="start-button" id="startButton">开始</button>
+        </div>
+        
+        <div class="instructions">
+            点击"开始"按钮，答案将快速滚动，3秒后自动停止并显示结果
+        </div>
+        
+        <div class="footer">
+            答案之书 © 2025 | 神秘力量指引 小红书号 185978277 v号w22112311
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const answerText = document.getElementById('answerText');
+            const startButton = document.getElementById('startButton');
+            const body = document.body;
+            const particlesContainer = document.getElementById('particles');
+            
+            // 创建粒子
+            function createParticles() {
+                for (let i = 0; i < 30; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+                    particle.style.width = `${Math.random() * 10 + 5}px`;
+                    particle.style.height = particle.style.width;
+                    particle.style.left = `${Math.random() * 100}%`;
+                    particle.style.top = `${Math.random() * 100}%`;
+                    particle.style.animationDuration = `${Math.random() * 20 + 10}s`;
+                    particle.style.opacity = Math.random() * 0.5 + 0.2;
+                    particlesContainer.appendChild(particle);
+                }
+            }
+            
+            createParticles();
+            
+            // 答案列表
+            const answers = [
+                "别失望",
+                "不必为你无法控制的事情而担心",
+                "不要忘记微笑",
+                "阳光",
+                "挥手道别",
+                "你失去的某天会以不同的方式归还于你",
+                "你的状态很不对",
+                "这是个麻烦",
+                "你或许需要突破",
+                "放弃",
+                "你唯一能做的只有把握现在",
+                "学会珍惜",
+                "改变心情",
+                "一直走下去",
+                "优秀",
+                "坚持不懈的努力",
+                "不适合",
+                "愉快生活",
+                "终点",
+                "换一个方向",
+                "不",
+                "别忽视显而易见的东西",
+                "这可能会让你付出代价",
+                "结果可能令人吃惊",
+                "有决心就能成功",
+                "你的行动会使一切得到改善",
+                "照别人告诉你的去做",
+                "不能保证",
+                "答案可能会以另一种形式出现",
+                "毫无疑问",
+                "这样做会使事情变得有趣",
+                "那只会浪费钱",
+                "采取冒险的态度",
+                "最好等待",
+                "你需要采取主动",
+                "似乎没问题",
+                "不要在意",
+                "尽早做好它",
+                "你终会发现你想知道的一切",
+                "是，但不要强求",
+                "你需要去适应",
+                "明天再来试试",
+                "以更放松的态度去面对",
+                "你需要考虑其他方法",
+                "在习惯中接受一些改变",
+                "别浪费时间了",
+                "花更多时间来决定",
+                "灵活应对",
+                "看开一点",
+                "问问你的异性同事",
+                "柳暗花明又一村",
+                "你会后悔的",
+                "避免第一个解决办法",
+                "随它去吧",
+                "过段时间就不那么重要了",
+                "拭目以待",
+                "相信你最初的想法",
+                "请不要抗拒",
+                "这会带来好运",
+                "那一定很棒",
+                "把它记下来",
+                "不要迫于压力草率行事",
+                "可能发生小意外",
+                "研究并享受它",
+                "这具有重要意义",
+                "防备意外发生",
+                "一切将依赖于你的选择",
+                "转移注意力",
+                "可",
+                "岁月静好",
+                "放轻松这很简单",
+                "早点儿开始",
+                "不要后悔",
+                "也许会退到",
+                "沉默",
+                "好像平凡了点",
+                "糊涂一点更好",
+                "善待自己",
+                "放手",
+                "呼吸一下新鲜空气",
+                "没有答案",
+                "感恩",
+                "运气会越来越好",
+                "原谅",
+                "自我欣赏",
+                "复杂的事情简单做",
+                "学会自己保护自己",
+                "奇迹",
+                "给自己一个肯定",
+                "甜",
+                "摆正心态",
+                "种下满足，收获幸福",
+                "把握现在",
+                "学会好奇",
+                "最美丽的一天",
+                "彼岸",
+                "停止",
+                "坚强",
+                "永恒",
+                "常常是最后一把钥匙打开了神殿门",
+                "不要刻意隐藏",
+                "停止悲伤",
+                "不要刻意压抑",
+                "背不动的就放下",
+                "不要怕",
+                "安静",
+                "想念",
+                "驻足静立",
+                "活下去",
+                "去爱",
+                "回家",
+                "未解之谜",
+                "相遇",
+                "接受那些消失的",
+                "一步之遥",
+                "虚无的关系",
+                "迷失的世界",
+                "可怕",
+                "了不起",
+                "一个正在到来的晴天",
+                "别太赶了",
+                "别想了",
+                "不要抱期望",
+                "要求不要太高",
+                "这是必然的，不要抗拒",
+                "不要浪费精力",
+                "不要做得过火了",
+                "车到山前必有路",
+                "答案就在你身边",
+                "大胆一点",
+                "大方一点",
+                "放轻松点，慢慢来",
+                "管它呢",
+                "好运将会降临",
+                "忽略了一件显而易见的事",
+                "换个角度想想",
+                "会付出代价",
+                "会感到庆幸",
+                "会很不顺利",
+                "会很顺利",
+                "会失去自我",
+                "会特别顺利",
+                "木已成舟",
+                "你必须解决一些相关的问题",
+                "不会后悔的",
+                "不会失望的",
+                "得真正地努力一下",
+                "时机不对，先等等",
+                "要保持耐心",
+                "可以请教父母或朋友",
+                "保持好奇心，挖掘更多未知",
+                "现阶段，不要要求那么多",
+                "但行好事，莫问前程",
+                "不要让它影响到你",
+                "用行动化解焦虑",
+                "有风险但也有机会",
+                "照你想做的那样去做",
+                "情况很快就会发生变化",
+                "还有另一种情况出现",
+                "走那条比较难走的路",
+                "不要太过追求完美",
+                "答案就在你心中",
+                "再考虑考虑",
+                "注意细节",
+                "说出来吧",
+                "不要犹豫",
+                "寻找更多的选择",
+                "没有人能向你保证些什么",
+                "量力而行",
+                "不要陷得太深",
+                "萌芽",
+                "给人依赖",
+                "欢天喜地",
+                "轮回",
+                "盛开",
+                "继续前进",
+                "结果可能让人惊讶",
+                "绝对不",
+                "肯定的",
+                "没错",
+                "你必须解决一些相关的问题",
+                "你将取得成功",
+                "你说了算",
+                "你心里已经有答案了",
+                "需要合作",
+                "需要冒险",
+                "要主动",
+                "你在开玩笑吗",
+                "你做什么都没用",
+                "奇迹即将降临",
+                "千万别信",
+                "千万不能失败",
+                "全力以赴",
+                "认清现实吧",
+                "三思而后行",
+                "尚待时日",
+                "省点力气吧",
+                "时机未到",
+                "听听别人怎么说",
+                "听听专家的意见",
+                "万一错过，就没这个机会了",
+                "为什么不呢",
+                "问问你的亲人",
+                "问问自己，为什么要这么干",
+                "先做点别的",
+                "现在还说不清",
+                "现在你可以",
+                "相信你的直觉",
+                "休息一下就好了",
+                "学会妥协",
+                "眼光长远一点",
+                "要变通",
+                "要有点耐心",
+                "要知足",
+                "一定会有好结果的",
+                "一笑了之",
+                "以后再说",
+                "用尽一切办法去努力",
+                "有",
+                "有可能",
+                "仔细想想再说",
+                "再等等看",
+                "障碍重重",
+                "这辈子都不可能",
+                "这不可取",
+                "这不切实际",
+                "这不值得努力",
+                "这会影响你的形象",
+                "这件事会很麻烦",
+                "这件事你说了不算",
+                "这没什么意义",
+                "这取决于你的行动",
+                "这是肯定的",
+                "没法保证",
+                "无法预测",
+                "这是在浪费金钱",
+                "没什么好结果",
+                "值得奋斗",
+                "种事情不要告诉别人",
+                "只有一次机会",
+                "众所周知",
+                "重新想想",
+                "做最坏的打算",
+                "不要纠结了",
+                "毫无道理",
+                "结果会让你惊喜",
+                "这不是你想要的",
+                "不然呢",
+                "不用担心",
+                "等等",
+                "毫无疑问",
+                "换个角度想想",
+                "会很顺利",
+                "继续前进",
+                "木已成舟",
+                "不会后悔的",
+                "得真正地努力一下",
+                "你自己就是答案",
+                "不确定的因素有很多，考虑周全",
+                "你可能不得不放弃一点其他东西",
+                "很麻烦，但是你可以分步拆解",
+                "克服困难，不要怕",
+                "负责",
+                "遵守规则",
+                "坚持",
+                "这需要花费一点时间",
+                "不要迫于压力而改变初衷",
+                "升高一个维度看，显而易见",
+                "不要忽略身边的人",
+                "不值得斗争，让他赢",
+                "玩的开心就好",
+                "毋庸置疑",
+                "你可能会失望，要做足心理准备",
+                "去改变啊",
+                "个强有力的承诺将会换回更好的结果",
+                "也许有更好的解决方案",
+                "不要害怕",
+                "想法太多，选择太少",
+                "一笑而过",
+                "相信你的直觉",
+                "这是一个机会",
+                "找一个指路人",
+                "去尝试一下",
+                "没有东西是可以准确预测的",
+                "尽早完成",
+                "令人期待的事情很快就要发生了",
+                "你需要适应",
+                "你需要辩证思考",
+                "它可能会带来好运",
+                "看看可以发生些什么",
+                "记录下来",
+                "不宜在这个时候做",
+                "决定了就去做，不要左顾右盼",
+                "不要要求那么多",
+                "能力不够的时候就去提升能力",
+                "要保持小心谨慎",
+                "千万不要被情绪左右",
+                "着眼于未来",
+                "你要主动出击",
+                "就能让你快乐的那个决定",
+                "保持现状",
+                "你要主动出击",
+                "就能让你快乐的那个决定",
+                "保持现状",
+                "有意料之外的事情会发生，不妨等待",
+                "花更多的时间来决定",
+                "大家开心就好啦",
+                "你确定这事情靠谱",
+                "你有能力去挖掘真相",
+                "三思而行",
+                "你未必需要随波逐流",
+                "想做什么马上去做，不要等",
+                "转移你的注意力",
+                "要清楚自己到底要什么",
+                "告诉自己什么是最重要的",
+                "不要顾虑",
+                "去解决",
+                "制定一个新的计划",
+                "去争取",
+                "你改变不了别人，改变自己",
+                "学会协商，不是妥协",
+                "掌握更多的有利信息再做判断",
+                "勇于承担将会获得好的结果",
+                "谨慎处理",
+                "履行你应尽的义务",
+                "如果你不抵触的话",
+                "这并不值得放手一搏",
+                "无论怎样",
+                "如果你能说'谢谢'",
+                "灵活变通",
+                "先让内心强大，再与世界交手",
+                "认清自己，就不会怀疑自己",
+                "条件或许有限，但你的潜力无限",
+                "结果不错",
+                "你失去的某天会归还与你",
+                "尽在掌握之中",
+                "这是一个有潜力的想法",
+                "你或许需要突破",
+                "伤口很快会愈合",
+                "让它过去吧",
+                "不要被表象迷惑",
+                "保持积极的心态",
+                "一切都会好起来的",
+                "不要轻易放弃",
+                "相信自己的能力",
+                "享受过程",
+                "学会放下过去",
+                "寻找内心的平静",
+                "不要过于执着",
+                "珍惜眼前人",
+                "把握每一个瞬间",
+                "勇敢地面对挑战",
+                "害怕失败",
+                "给自己一些时间和空间",
+                "尝试新的事物",
+                "与他人分享你的快乐",
+                "从错误中学习",
+                "保持微笑",
+                "你的努力会有回报的"
+            ];
+            
+            let isRolling = false;
+            let rollInterval;
+            
+            // 开始滚动答案
+            function startRolling() {
+                if (isRolling) return;
+                
+                isRolling = true;
+                startButton.disabled = true;
+                body.classList.remove('healing');
+                answerText.classList.remove('selected');
+                answerText.classList.add('rolling');
+                
+                // 快速滚动答案 - 每30毫秒更换一次，实现非常快的滚动
+                rollInterval = setInterval(() => {
+                    const randomIndex = Math.floor(Math.random() * answers.length);
+                    answerText.textContent = answers[randomIndex];
+                }, 30);
+                
+                // 3秒后停止
+                setTimeout(() => {
+                    stopRolling();
+                }, 3000);
+            }
+            
+            // 停止滚动并显示最终答案
+            function stopRolling() {
+                clearInterval(rollInterval);
+                
+                // 随机选择最终答案
+                const finalIndex = Math.floor(Math.random() * answers.length);
+                answerText.textContent = answers[finalIndex];
+                
+                // 切换到治愈风格背景
+                body.classList.add('healing');
+                
+                // 添加选中效果
+                answerText.classList.remove('rolling');
+                answerText.classList.add('selected');
+                
+                isRolling = false;
+                startButton.disabled = false;
+            }
+            
+            // 绑定按钮点击事件
+            startButton.addEventListener('click', startRolling);
+        });
+    </script>
+</body>
+</html>
